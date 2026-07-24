@@ -32,6 +32,12 @@ The dataset (`data/student_burnout.csv`) contains 1000 student records with five
 
 The target variable `mental_state` encodes three classes: 0 (Healthy), 1 (Tired), 2 (Burned out). The training set exhibits class imbalance, which motivates using macro and weighted F1 scores alongside accuracy for model evaluation.
 
+### Class Distribution
+
+The training set is imbalanced across the three classes:
+
+![Class Distribution](outputs/class_distribution.png)
+
 ## Installation and Setup
 
 Clone the repository and set up the environment:
@@ -56,20 +62,35 @@ The scratch implementation achieves comparable performance to scikit-learn's opt
 
 | Metric | Scratch | scikit-learn |
 |---|---|---|
-| Accuracy | ~0.70 | ~0.72 |
-| Macro F1 | ~0.55 | ~0.58 |
-| Weighted F1 | ~0.68 | ~0.70 |
+| Accuracy | 0.7711 | 0.7960 |
+| Macro F1 | 0.5306 | 0.7717 |
+| Weighted F1 | 0.7432 | 0.7942 |
+| Training Time | 0.085s | 0.009s |
 
 The gap reflects scikit-learn's use of L-BFGS (a quasi-Newton method) versus plain batch gradient descent. On imbalanced datasets, macro F1 provides a more honest picture of per-class performance than accuracy alone.
+
+### Confusion Matrix
+
+The scratch model achieves 77.1% validation accuracy, with the class imbalance causing it to fail entirely on the minority class (Burned out):
+
+![Confusion Matrix](outputs/confusion_matrix.png)
 
 ## Project Structure
 
 ```
 mental-state-logistic-regression/
 ├── data/
-│   └── student_burnout.csv      # Dataset (1000 samples, 5 features)
+│   └── student_burnout.csv          # Dataset (1000 samples, 5 features)
+├── src/
+│   └── mental_state/
+│       ├── __init__.py
+│       ├── model.py                 # SoftmaxRegressionScratch class
+│       └── utils.py                 # train_val_split function
 ├── notebooks/
 │   └── mental_state_logistic_regression.ipynb
+├── outputs/
+│   ├── class_distribution.png
+│   └── confusion_matrix.png
 ├── requirements.txt
 ├── LICENSE
 └── README.md
